@@ -1,0 +1,16 @@
+{
+  "name": "shipinhao-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "在 Windows 本机运行的视频号视频下载工具",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/11563123/shipinhao-downloader.git"
+  },
+  "scripts": {
+    "start": "node app/server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

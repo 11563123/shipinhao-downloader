@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>视频号下载器</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">▶</div>
+      <div>
+        <h1>视频号下载器</h1>
+        <p class="sub">粘贴链接 · 下载原视频</p>
+      </div>
+    </div>
+    <div class="account">
+      <span id="statusDot" class="dot off"></span>
+      <span id="statusText" class="status-text">未登录</span>
+      <button id="loginBtn" class="btn ghost sm">登录</button>
+      <button id="logoutBtn" class="btn ghost sm hidden">退出</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card input-card">
+      <label class="label">视频号分享链接</label>
+      <textarea id="linkInput" rows="3" spellcheck="false"
+        placeholder="把视频号分享链接粘贴到这里，例如：&#10;https://weixin.qq.com/sph/xxxxxxxx"></textarea>
+      <div class="row">
+        <button id="resolveBtn" class="btn primary">解析链接</button>
+        <button id="pasteBtn" class="btn ghost">从剪贴板粘贴</button>
+        <span class="hint" id="inputHint">支持短链 / 长链 / 直链</span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="previewCard">
+      <div class="preview">
+        <div class="cover" id="coverBox"><img id="coverImg" alt="" /></div>
+        <div class="meta">
+          <h2 id="pvTitle">—</h2>
+          <p id="pvAuthor" class="author">—</p>
+          <div class="tags" id="pvTags"></div>
+          <p id="pvNotice" class="notice hidden"></p>
+        </div>
+      </div>
+      <div class="save-row">
+        <span class="label-inline">保存到</span>
+        <code id="saveDir" class="path">—</code>
+        <button id="changeDirBtn" class="btn ghost sm">更改</button>
+        <button id="openDirBtn" class="btn ghost sm">打开目录</button>
+      </div>
+      <div class="actions">
+        <button id="downloadBtn" class="btn primary lg" disabled>开始下载</button>
+        <label class="check"><input type="checkbox" id="hevcCheck" /> 优先 H.265 高画质</label>
+      </div>
+    </section>
+
+    <section class="card progress-card hidden" id="progressCard">
+      <div class="progress-head">
+        <span id="pgText">准备中…</span>
+        <span id="pgPct" class="pct">0%</span>
+      </div>
+      <div class="bar"><div id="pgBar" class="fill"></div></div>
+      <div class="progress-foot">
+        <span id="pgSize"></span>
+        <span id="pgSpeed"></span>
+        <span id="pgEta"></span>
+      </div>
+      <p id="pgError" class="error hidden"></p>
+      <div class="row hidden" id="pgActions">
+        <button id="playBtn" class="btn primary sm">播放</button>
+        <button id="showBtn" class="btn ghost sm">在文件夹中显示</button>
+        <button id="againBtn" class="btn ghost sm">再下载一次</button>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="section-head">
+        <h3>下载记录</h3>
+        <button id="openAllBtn" class="btn ghost sm">打开保存目录</button>
+      </div>
+      <ul id="historyList" class="history"></ul>
+      <p id="historyEmpty" class="empty">还没有下载记录</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>仅用于下载自己账号或已获授权的内容，请勿用于侵犯他人权益</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
